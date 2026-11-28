@@ -141,6 +141,9 @@
   <ItemGroup>
     <ClCompile Include="SupermarketRush.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Counter.h" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
