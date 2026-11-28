@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="SupermarketRush/SupermarketRush.vcxproj" />
+  <Project Path="SupermarketRush/SupermarketRush.vcxproj" Id="9a45e92b-db9a-474c-a24d-7a9fd693bdf1" />
 </Solution>
