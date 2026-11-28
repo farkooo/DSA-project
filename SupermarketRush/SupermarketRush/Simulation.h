@@ -44,6 +44,8 @@ public:
         int openTime, int breakAfter,
         int breakDuration)
     {
+        if (openTime < 0 || breakAfter <= 0 || breakDuration < 0)
+            return false;
         if (index < 0 || index >= counterCount)
             return false;
 
