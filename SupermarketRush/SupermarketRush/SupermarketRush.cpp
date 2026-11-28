@@ -1,13 +1,28 @@
 ﻿#include <iostream>
 using namespace std;
 #include "Counter.h"
+#include "Simulation.h"
 int main()
 {
-	Counter counter(1, CounterType::Express, 0, 3, 2);
+   
+        Simulation simulation(2, 2, 3, 1, 2, 10);
 
-	cout << "Counter ID: " << counter.getId() << '\n';
-	cout << "Open time: " << counter.getOpenTime() << '\n';
-	cout << "Break after: " << counter.getBreakAfter() << '\n';
-	cout << "Break duration: " << counter.getBreakDuration() << '\n';
+        bool added = simulation.addCounter(
+            0, CounterType::Express, 0, 3, 2
+        );
+
+        cout << "Added: " << added << '\n';
+        cout << "Counter count: "
+            << simulation.getCounterCount() << '\n';
+
+        Counter* counter = simulation.getCounter(0);
+
+        if (counter != nullptr)
+        {
+            cout << "Counter ID: " << counter->getId() << '\n';
+        }
+
+        return 0;
+    
 }
 
