@@ -145,6 +145,8 @@
     <ClCompile Include="SupermarketRush.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Counter.h" />
+    <ClInclude Include="Simulation.h" />
     <ClInclude Include="DoublyLinkedList.h" />
     <ClInclude Include="Product.h" />
     <ClInclude Include="ProductCatalogue.h" />
