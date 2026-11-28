@@ -1,0 +1,9 @@
+.vs/
+*.ipch
+*.sqlite
+*.VC.db
+*.suo
+*.user
+[Dd]ebug/
+[Rr]elease/
+x64/
