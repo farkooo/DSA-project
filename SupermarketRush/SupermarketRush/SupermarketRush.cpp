@@ -1,28 +1,35 @@
 ﻿#include <iostream>
-using namespace std;
-#include "Counter.h"
-#include "Simulation.h"
-int main()
-{
-   
-        Simulation simulation(2, 2, 3, 1, 2, 10);
+#include <string>
+#include "InputLoader.h"
 
-        bool added = simulation.addCounter(
-            0, CounterType::Express, 0, 3, 2
-        );
+int main(int argc, char* argv[]) {
+    if (argc > 2) {
+        std::cerr << "Usage: SupermarketRush <input-file>\n";
+        return 1;
+    }
 
-        cout << "Added: " << added << '\n';
-        cout << "Counter count: "
-            << simulation.getCounterCount() << '\n';
+    std::string filename;
+    if (argc == 2)
+        filename = argv[1];
+    else {
+        std::cout << "Input file: ";
+        std::getline(std::cin, filename);
+    }
 
-        Counter* counter = simulation.getCounter(0);
+    InputLoader loader;
+    std::string error;
+    InputData* data = loader.load(filename, error);
+    if (data == nullptr) {
+        std::cerr << error << '\n';
+        return 1;
+    }
 
-        if (counter != nullptr)
-        {
-            cout << "Counter ID: " << counter->getId() << '\n';
-        }
+    std::cout << "Input loaded successfully.\n"
+        << "Counters: " << data->getSimulation().getCounterCount() << '\n'
+        << "Pending events: " << data->getEvents().getSize() << '\n';
 
-        return 0;
-    
+    // Checkpoint 2 will run the engine using these same loaded objects.
+    delete data;
+    return 0;
 }
 

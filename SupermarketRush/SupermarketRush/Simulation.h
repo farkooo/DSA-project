@@ -70,4 +70,10 @@ public:
     {
         return counterCount;
     }
+    int getCurrentTime() const { return currentTime; }
+    int getPaymentDuration() const { return paymentDuration; }
+    int getBaggingDuration() const { return baggingDuration; }
+    int getExpressPerItemDuration() const { return expressPerItemDuration; }
+    int getStandardPerItemDuration() const { return standardPerItemDuration; }
+    int getAutoEscalationTime() const { return autoEscalationTime; }
 };
