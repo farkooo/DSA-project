@@ -140,12 +140,18 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="DoublyLinkedList.cpp" />
+    <ClCompile Include="InputLoader.cpp" />
     <ClCompile Include="Product.cpp" />
     <ClCompile Include="ProductCatalogue.cpp" />
     <ClCompile Include="SupermarketRush.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Counter.h" />
+    <ClInclude Include="Queue.h" />
+    <ClInclude Include="Event.h" />
+    <ClInclude Include="EventTypes.h" />
+    <ClInclude Include="InputData.h" />
+    <ClInclude Include="InputLoader.h" />
     <ClInclude Include="Simulation.h" />
     <ClInclude Include="DoublyLinkedList.h" />
     <ClInclude Include="Product.h" />
