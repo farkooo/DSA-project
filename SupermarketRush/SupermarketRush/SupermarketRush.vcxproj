@@ -139,6 +139,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Customer.cpp" />
     <ClCompile Include="DoublyLinkedList.cpp" />
     <ClCompile Include="Product.cpp" />
     <ClCompile Include="ProductCatalogue.cpp" />
@@ -146,6 +147,10 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Counter.h" />
+    <ClInclude Include="CartLine.h" />
+    <ClInclude Include="Customer.h" />
+    <ClInclude Include="PriorityQueue.h" />
+    <ClInclude Include="RegularQueue.h" />
     <ClInclude Include="Simulation.h" />
     <ClInclude Include="DoublyLinkedList.h" />
     <ClInclude Include="Product.h" />
