@@ -141,6 +141,7 @@
   <ItemGroup>
     <ClCompile Include="Customer.cpp" />
     <ClCompile Include="DoublyLinkedList.cpp" />
+    <ClCompile Include="InputLoader.cpp" />
     <ClCompile Include="Product.cpp" />
     <ClCompile Include="ProductCatalogue.cpp" />
     <ClCompile Include="SupermarketRush.cpp" />
@@ -151,6 +152,11 @@
     <ClInclude Include="Customer.h" />
     <ClInclude Include="PriorityQueue.h" />
     <ClInclude Include="RegularQueue.h" />
+    <ClInclude Include="Queue.h" />
+    <ClInclude Include="Event.h" />
+    <ClInclude Include="EventTypes.h" />
+    <ClInclude Include="InputData.h" />
+    <ClInclude Include="InputLoader.h" />
     <ClInclude Include="Simulation.h" />
     <ClInclude Include="DoublyLinkedList.h" />
     <ClInclude Include="Product.h" />
