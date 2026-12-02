@@ -4,8 +4,7 @@
 #define DONE_CUSTOMERS_
 
 #include "DoublyLinkedList.h"
-
-class Customer; // Yehya (it's a class till i include from Customer.h file)
+#include "Customer.h"
 
 class DoneCustomers
 {
