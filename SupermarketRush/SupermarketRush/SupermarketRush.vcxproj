@@ -140,7 +140,6 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Customer.cpp" />
-    <ClCompile Include="DoublyLinkedList.cpp" />
     <ClCompile Include="InputLoader.cpp" />
     <ClCompile Include="Product.cpp" />
     <ClCompile Include="ProductCatalogue.cpp" />
