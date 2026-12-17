@@ -163,4 +163,7 @@ public:
 
     bool isEmpty() const { return size == 0; }
     int getSize() const { return size; }
+    void copyPointersTo(PriorityQueue<T>& view) const {
+        for (int i = 0; i < size; ++i) view.enqueue(heap[i]);
+    }
 };

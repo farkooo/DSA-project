@@ -1,4 +1,5 @@
 #include "TransactionHistory.h"
+#include "Customer.h"
 
 TransactionHistory::TransactionHistory()
 {
@@ -15,18 +16,22 @@ TransactionHistory::~TransactionHistory()
 		delete t;
 }
 
-void TransactionHistory::commit(Transaction* t, int finishTime)
+void TransactionHistory::commit(Transaction* t, int finishTime, Statistics& statistics)
 {
+	if (t == nullptr)
+		return;
+
 	t->setNumber(nextNumber);
 	nextNumber++;
 	t->setFinishTime(finishTime);
 
 	revenue += t->getBillTotal();
 	createdCount++;
+	statistics.recordTransaction(t->getBillTotal());
 	history.push(t);
 }
 
-Transaction* TransactionHistory::undoLast()
+Transaction* TransactionHistory::undoLast(Statistics& statistics)
 {
 	Transaction* t;
 	if (!history.pop(t))
@@ -34,6 +39,11 @@ Transaction* TransactionHistory::undoLast()
 
 	revenue -= t->getBillTotal();
 	undoneCount++;
+	statistics.recordUndoneTransaction(t->getBillTotal());
+
+	if (t->getCustomer() != nullptr)
+		t->getCustomer()->setIsUndone(true);
+
 	return t;
 }
 

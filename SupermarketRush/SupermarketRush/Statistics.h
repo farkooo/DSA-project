@@ -3,6 +3,11 @@
 #ifndef STATISTICS_
 #define STATISTICS_
 
+#include <iostream>
+#include "DoublyLinkedList.h"
+
+class Product;
+
 class Statistics
 {
 private:
@@ -19,6 +24,9 @@ private:
 	int totalCounters;
 	int expressCounters;
 	int standardCounters;
+	int transactionCount;
+	int undoneTransactionCount;
+	int revenue;
 
 public:
 	Statistics();
@@ -31,6 +39,8 @@ public:
 	void recordAutoEscalation();
 	void addRejectedUnits(int units);
 	void recordCounter(bool isExpress);
+	void recordTransaction(int billTotal);
+	void recordUndoneTransaction(int billTotal);
 
 	// getters
 	int getTotalCustomers() const;
@@ -47,6 +57,14 @@ public:
 	double getAverageWait() const;
 	double getAverageService() const;
 	double getAutoEscalatedPercent() const;
+	int getTransactionCount() const;
+	int getUndoneTransactionCount() const;
+	int getRevenue() const;
+
+	// Tarek: pass the products that have zero stock at the end.
+	// Yousef: write this after the customer lines and event log.
+	void writeReport(std::ostream& output,
+		const DoublyLinkedList<Product*>& zeroStockProducts) const;
 };
 
 #endif

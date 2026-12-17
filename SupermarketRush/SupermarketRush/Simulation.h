@@ -70,10 +70,127 @@ public:
     {
         return counterCount;
     }
+    void advanceClock() { ++currentTime; }
     int getCurrentTime() const { return currentTime; }
     int getPaymentDuration() const { return paymentDuration; }
     int getBaggingDuration() const { return baggingDuration; }
     int getExpressPerItemDuration() const { return expressPerItemDuration; }
     int getStandardPerItemDuration() const { return standardPerItemDuration; }
     int getAutoEscalationTime() const { return autoEscalationTime; }
+    void updateCounters(int time)
+    {
+        for (int i = 0; i < counterCount; ++i)
+        {
+            Counter* counter = counters[i];
+
+            if (counter == nullptr)
+                continue;
+
+            counter->endBreakIfDue(time);
+            counter->openIfDue(time);
+        }
+    }
+    int calculateServiceTime(int acceptedItems,
+        CounterType counterType) const
+    {
+        int perItemDuration;
+
+        if (counterType == CounterType::Express)
+            perItemDuration = expressPerItemDuration;
+        else
+            perItemDuration = standardPerItemDuration;
+
+        return paymentDuration + baggingDuration
+            + acceptedItems * perItemDuration;
+    }
+    bool hasInServiceCustomers() const
+    {
+        for (int i = 0; i < counterCount; ++i)
+        {
+            if (counters[i] != nullptr &&
+                counters[i]->getState() == CounterState::Busy)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+    Counter* findAvailableCounter(CounterType type) const
+    {
+        for (int i = 0; i < counterCount; ++i)
+        {
+            Counter* counter = counters[i];
+
+            if (counter != nullptr &&
+                counter->getType() == type &&
+                counter->isAvailable())
+            {
+                return counter;
+            }
+        }
+
+        return nullptr;
+    }
+    Counter* selectCounterForExpress() const
+    {
+        Counter* counter =
+            findAvailableCounter(CounterType::Express);
+
+        if (counter != nullptr)
+            return counter;
+
+        return findAvailableCounter(CounterType::Standard);
+    }
+    Customer* finishServiceAtCounter(int index, int time)
+    {
+        Counter* counter = getCounter(index);
+
+        if (counter == nullptr ||
+            !counter->isServiceFinished(time))
+        {
+            return nullptr;
+        }
+
+        Customer* finished = counter->finishService();
+
+        counter->startBreakIfDue(time);
+
+        return finished;
+    }
+    Counter* selectRegularCounter() const
+    {
+        Counter* best = nullptr;
+
+        for (int i = 0; i < counterCount; ++i)
+        {
+            Counter* counter = counters[i];
+
+            if (counter == nullptr ||
+                counter->getState() == CounterState::Closed)
+            {
+                continue;
+            }
+
+            if (best == nullptr ||
+                counter->getLoad() < best->getLoad())
+            {
+                best = counter;
+            }
+            else if (counter->getLoad() == best->getLoad())
+            {
+                if (counter->getType() != best->getType())
+                {
+                    if (counter->getType() == CounterType::Standard)
+                        best = counter;
+                }
+                else if (counter->getId() < best->getId())
+                {
+                    best = counter;
+                }
+            }
+        }
+
+        return best;
+    }
 };

@@ -1,5 +1,5 @@
 #pragma once
-
+#include "RegularQueue.h"
 class Customer;
 
 enum class CounterType
@@ -23,6 +23,8 @@ private:
     int openTime;
     int breakAfter;
     int breakDuration;
+    RegularQueue regularQueue;
+    bool reservedForWalk = false;
 
     CounterState state;
     int servedSinceLastBreak;
@@ -80,9 +82,10 @@ public:
 
         return false;
     }
+    void reserveForWalk(bool reserved) { reservedForWalk = reserved; }
     bool isAvailable() const
     {
-        return state == CounterState::Free;
+        return state == CounterState::Free && !reservedForWalk;
     }
     bool startService(Customer* customer,
         int currentTime,
@@ -131,5 +134,26 @@ public:
         breakEndTime = currentTime + breakDuration;
 
         return true;
+    }
+    RegularQueue& getRegularQueue()
+    {
+        return regularQueue;
+    }
+
+    const RegularQueue& getRegularQueue() const
+    {
+        return regularQueue;
+    }
+    int getLoad() const
+    {
+        int load = regularQueue.getSize();
+
+        if (reservedForWalk || state == CounterState::Busy ||
+            state == CounterState::OnBreak)
+        {
+            ++load;
+        }
+
+        return load;
     }
 };

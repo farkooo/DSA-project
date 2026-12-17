@@ -20,6 +20,9 @@ public:
 		count = 0;
 	}
 
+	LinkedStack(const LinkedStack&) = delete;
+	LinkedStack& operator=(const LinkedStack&) = delete;
+
 	bool isEmpty() const
 	{
 		return top == nullptr;
@@ -66,6 +69,7 @@ public:
 		while (pop(temp))
 			continue;
 	}
+    const Node<T>* getTop() const { return top; }
 };
 
 #endif
