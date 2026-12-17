@@ -20,6 +20,9 @@ public:
 		count = 0;
 	}
 
+	LinkedStack(const LinkedStack&) = delete;
+	LinkedStack& operator=(const LinkedStack&) = delete;
+
 	bool isEmpty() const
 	{
 		return top == nullptr;

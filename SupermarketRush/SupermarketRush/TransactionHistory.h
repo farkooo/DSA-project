@@ -5,6 +5,7 @@
 
 #include "LinkedStack.h"
 #include "Transaction.h"
+#include "Statistics.h"
 
 class TransactionHistory
 {
@@ -18,10 +19,16 @@ private:
 public:
 	TransactionHistory();
 	~TransactionHistory();
+	TransactionHistory(const TransactionHistory&) = delete;
+	TransactionHistory& operator=(const TransactionHistory&) = delete;
 
-	void commit(Transaction* t, int finishTime);
+	// Omar: call this when a service finishes.
+	void commit(Transaction* t, int finishTime, Statistics& statistics);
 
-	Transaction* undoLast();
+	// Yousef: call this for event Z. A nullptr means there is nothing to undo.
+	// Tarek: restore the accepted lines. Log and skip products that no longer exist.
+	// Delete the returned transaction after restoring stock.
+	Transaction* undoLast(Statistics& statistics);
 
 	Transaction* peekLast() const;
 
