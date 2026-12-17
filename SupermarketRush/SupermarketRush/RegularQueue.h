@@ -39,6 +39,17 @@ public:
         return frontCustomer;
     }
 
+    Customer* removeBack()
+    {
+        if (list.isEmpty())
+            return nullptr;
+
+        DoublyLinkedList<Customer*>::Node* backNode = list.getTail();
+        Customer* backCustomer = backNode->value;
+        list.remove(backNode);
+        return backCustomer;
+    }
+
     
     bool removeById(int customerId)
     {

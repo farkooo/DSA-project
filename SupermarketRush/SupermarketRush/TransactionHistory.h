@@ -6,6 +6,7 @@
 #include "LinkedStack.h"
 #include "Transaction.h"
 #include "Statistics.h"
+#include "PurchaseResult.h"
 
 class TransactionHistory
 {

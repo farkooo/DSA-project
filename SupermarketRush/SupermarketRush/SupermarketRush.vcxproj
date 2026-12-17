@@ -150,15 +150,17 @@
     <ClCompile Include="Customer.cpp" />
     <ClCompile Include="Product.cpp" />
     <ClCompile Include="ProductCatalogue.cpp" />
+    <ClCompile Include="InputLoader.cpp" />
     <ClCompile Include="SupermarketRush.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\..\..\..\..\Downloads\ProductCatalogueTests.h" />
     <ClInclude Include="DoneCustomers.h" />
     <ClInclude Include="LinkedStack.h" />
     <ClInclude Include="Node.h" />
     <ClInclude Include="ProductEventHandler.h" />
     <ClInclude Include="PurchaseResult.h" />
+    <ClInclude Include="ProductCatalogue.h" />
+    <ClInclude Include="CustomerQueueManager.h" />
     <ClInclude Include="SaleLine.h" />
     <ClInclude Include="StackADT.h" />
     <ClInclude Include="Statistics.h" />

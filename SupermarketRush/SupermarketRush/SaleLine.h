@@ -32,12 +32,4 @@ public:
 	}
 };
 
-struct PurchaseResult
-{
-	int acceptedItems;
-	int rejectedUnits;
-	int billTotal;
-	DoublyLinkedList<SaleLine> acceptedLines;
-};
-
 #endif

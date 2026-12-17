@@ -45,6 +45,9 @@
     <ClCompile Include="ProductEventHandler.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="InputLoader.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Product.h">
@@ -95,7 +98,10 @@
     <ClInclude Include="ProductEventHandler.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\..\..\..\Downloads\ProductCatalogueTests.h">
+    <ClInclude Include="ProductCatalogue.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CustomerQueueManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
