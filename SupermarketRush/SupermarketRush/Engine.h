@@ -28,7 +28,6 @@ class Engine
     void handleProduct(Event* event);
     void undo();
     void switchLanes();
-    void sortReport(SortEvent* event);
     bool reserved(int i) const { return walking[i] != nullptr; }
 
 public:
