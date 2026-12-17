@@ -6,7 +6,7 @@ FT ID CT WT ST ITEMS TOTAL STATUS
 
 --- Operations Log ---
 [t=5] ADD 106 Cheese -> OK
-[t=7] RESTOCK 105 +10 -> OK
+[t=7] RESTOCK 105 +10 -> OK (stock 11)
 [t=8] UPDATE 101 price=28 stock=35 -> OK
 [t=13] SORT P A -> OK
 [t=14] UNDO T1 customer 2 OK

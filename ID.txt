@@ -1,0 +1,9 @@
+Supermarket Rush  |  CIE 205  |  Checkpoint 2
+
+Student ID   Name                 Email
+-------------------------------------------------------------------------
+202500739    Tarek Mohamed        s-tarek.abdelhady@zewailcity.edu.eg
+202500980    Youssef Mohamed      s-youssef.abdelrazek@zewailcity.edu.eg
+202506245    Omar Elnabawy        s-omar.elnabawy@zewailcity.edu.eg
+202500963    Yassin Islam         s-yassin.elshabrawy@zewailcity.edu.eg
+202500786    Yehia Osama          s-yehia.fawy@zewailcity.edu.eg

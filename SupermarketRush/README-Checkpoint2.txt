@@ -1,12 +1,84 @@
-Supermarket Rush | CIE 205
-Build SupermarketRush.slnx in Visual Studio 2026 with Desktop development with C++, v145, Windows SDK, C++20, x64. Graphics use Win32 and GDI only. No extra libraries.
-Run Ctrl+F5 from the project. At the input prompt enter ..\tests\checkpoint2\rush.txt then gui. Try requirements_sample.txt for a second GUI example. Use switch.txt with gui+switch.
-Command line from the solution directory:
-x64\Debug\SupermarketRush.exe tests\checkpoint2\rush.txt gui report.txt
-Modes: silent, console (Enter for each tick), gui. Append +switch for an extra N by N nonnegative distance matrix with zero diagonal. With a filename alone the mode is silent. Without an output path the program appends .output.txt to the input path.
-The GUI starts paused. Step advances once. Play/Pause controls the timer. Faster and Slower change wall time only (50 to 4000 ms). Use the mouse wheel to scroll. Close the window to complete any remaining ticks and write the final report.
-Engine owns customers and pending bills. InputData owns the simulation, catalogue and remaining events. The engine must be destroyed first. Only committed bills enter TransactionHistory. Keep the pending bill per counter to preserve the original price. Use Engine::step for all views. Each tick finishes services by counter ID, updates breaks and opening, dispatches events, escalates overdue customers, then assigns customers. Equal finish times in the final report use accepted items then ID.
-Integration choices: customers arriving before opening wait in a separate FIFO. On opening, place them before new arrivals. Low stock means 1 to 5 units. Product reports use insertion sort on pointers (O(P^2) time, O(P) space) for a simple stable catalogue order. Express priority uses the existing heap score and tie breaks.
-Switch mode: after normal assignments, consider the front of each Regular line waiting more than two ticks, avoiding immediate moves for short delays. Nearest free destination wins, then Standard, then lower ID. Search O(N) per candidate, matrix space O(N^2). Reserve the lane until arrival. Walking is part of elapsed waiting time. Stock is checked at arrival. Leave or escalation releases the reservation. No switching in base modes.
-Tests: from solution directory run python tests\checkpoint2\verify.py with Python 3. Input files and matching .out reports are in tests\checkpoint2. Run tests\RunTests.ps1 from Developer PowerShell for loader validation.
-Team integration: this version uses Yassin's statistics-aware commit and undoLast. Engine.cpp includes local checkout, dispatch and queue adapters. Coordinate replacements with the corresponding owners to prevent duplicate deductions, event dispatch or statistics.
+Supermarket Rush
+CIE 205  /  Checkpoint 2                                      Fall 2026
+========================================================================
+
+Build and run
+-------------
+Open SupermarketRush.slnx in Visual Studio 2026. Select x64 and build
+with C++20, the v145 toolset and the Windows SDK. Install the Desktop
+development with C++ workload. The dashboard uses Win32 and GDI.
+
+Press Ctrl+F5. At the prompts, enter the input path and then the mode.
+
+    ..\tests\checkpoint2\rush.txt
+    gui
+
+From the solution directory, the equivalent command is
+
+    x64\Debug\SupermarketRush.exe tests\checkpoint2\rush.txt gui report.txt
+
+For a second example, try requirements_sample.txt. Use gui+switch with
+switch.txt to see customers move between lanes.
+
+Modes
+-----
+silent     Run to completion. This is the default with a file path alone.
+console    Press Enter to advance one tick.
+gui        Start paused. Step advances one tick. Play/Pause runs or stops
+           the clock. Faster and Slower adjust the delay from 50 to 4000
+           ms. Scroll with the wheel. Closing the window finishes the run
+           and writes the report.
+
+Without a report path, the program appends .output.txt to the input path.
+Add +switch to any mode to read an N by N distance matrix after the last
+event. Distances must be nonnegative and the diagonal must be zero.
+
+Tests
+-----
+Run these commands from the solution directory after building. Use a
+Developer PowerShell for the last command.
+
+    python tests/checkpoint2/verify.py
+    python tests/checkpoint2/verify.py x64/Release/SupermarketRush.exe
+    .\tests\RunTests.ps1
+
+The verifier checks 17 cases in silent and console modes against the saved
+reports. The ten numbered examples in Samples each pair a .txt input with
+a matching .out report. Run those examples in silent mode.
+
+Implementation notes
+--------------------
+
+Engine owns customers and pending bills. InputData owns the simulation,
+catalogue and remaining events. The engine must be destroyed first. Only
+committed bills enter TransactionHistory. Keep the pending bill per
+counter to preserve the original price. Use Engine::step for all views.
+Each tick finishes services by counter ID, updates breaks and opening,
+dispatches events, escalates overdue customers, then assigns customers.
+Equal finish times in the final report use accepted items then ID.
+
+customers arriving before opening wait in a separate FIFO. On opening,
+place them before new arrivals. Low stock means 1 to 5 units. Product
+reports use insertion sort on pointers (O(P^2) time, O(P) space) for a
+simple stable catalogue order. Express priority uses the existing heap
+score and tie breaks.
+
+In switch mode, after normal assignments, consider the front of each
+Regular line waiting more than two ticks, avoiding immediate moves for
+short delays. Nearest free destination wins, then Standard, then lower
+ID. Search O(N) per candidate, matrix space O(N^2). Reserve the lane
+until arrival. Walking is part of elapsed waiting time. Stock is checked
+at arrival. Leave cancels the reservation immediately. Manual and
+automatic escalation change priority during a walk. The customer joins
+the Express heap on arrival, when the reservation ends. No switching in
+base modes.
+
+Express priority minimizes twice the check-in time plus requested units.
+Earlier arrivals gain two points per tick relative to new arrivals, so a
+finite large cart eventually outranks new small carts.
+
+Engine handles check-ins, leave and escalation events.
+ProductEventHandler processes catalogue events. At checkout,
+preparePurchase deducts accepted stock once. TransactionHistory commits
+the bill at completion and undoLast reverses revenue. restoreStock
+reports missing products and overflow separately.

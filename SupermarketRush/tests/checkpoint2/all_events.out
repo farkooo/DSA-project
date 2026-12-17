@@ -6,9 +6,9 @@ FT ID CT WT ST ITEMS TOTAL STATUS
 [t=3] ADD 103 Rice -> OK
 [t=4] DELETE 102 -> OK
 [t=5] UPDATE 101 price=28 stock=35 -> OK
-[t=6] RESTOCK 101 +10 -> OK
-[t=7] FIND 101 -> 101 Milk Dairy price=28 stock=45
-[t=7] FIND Milk -> 101 Milk Dairy price=28 stock=45
+[t=6] RESTOCK 101 +10 -> OK (stock 45)
+[t=7] FIND 101 Milk price=28 stock=45
+[t=7] FIND 101 Milk price=28 stock=45
 [t=8] SORT P A -> OK
 [t=8] SORT S D -> OK
 [t=9] UNDO T1 customer 2 discarded 2 of missing product 102 OK

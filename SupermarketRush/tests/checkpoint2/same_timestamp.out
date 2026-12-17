@@ -3,7 +3,7 @@ FT ID CT WT ST ITEMS TOTAL STATUS
 
 --- Operations Log ---
 [t=0] ADD 106 Cheese -> OK
-[t=0] RESTOCK 106 +10 -> OK
+[t=0] RESTOCK 106 +10 -> OK (stock 30)
 [t=0] UNDO ignored: empty history
 
 

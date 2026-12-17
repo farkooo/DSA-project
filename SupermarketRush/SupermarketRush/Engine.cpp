@@ -70,16 +70,25 @@ void Engine::handleCustomer(Event* event)
     for (auto p = customers.getHead(); p; p = p->next) {
         Customer* c = p->value;
         if (c->getId() != id || c->getStatus() != CustomerStatus::Waiting) continue;
+        // Walkers are not in either queue until they reach their destination.
+        for (int i = 0; i < n; ++i) {
+            if (walking[i] != c) continue;
+            if (leave) {
+                walking[i] = nullptr;
+                sim.getCounter(i)->reserveForWalk(false);
+                c->setStatus(CustomerStatus::Left);
+                stats.recordLeft();
+            } else {
+                c->setType(CustomerType::Express);
+            }
+            return;
+        }
         if (c->getType() == CustomerType::Express) {
             if (!leave) return;
             express.removeById(id);
         } else {
             beforeOpening.removeById(id);
             for (int i = 0; i < n; ++i) {
-                if (walking[i] == c) {
-                    walking[i] = nullptr;
-                    sim.getCounter(i)->reserveForWalk(false);
-                }
                 sim.getCounter(i)->getRegularQueue().removeById(id);
             }
         }
@@ -95,12 +104,11 @@ void Engine::autoEscalate()
 {
     for (int i = 0; i < n; ++i) {
         Customer* c = walking[i];
-        if (c && sim.getCurrentTime() - c->getCheckInTime() > sim.getAutoEscalationTime()) {
-            walking[i] = nullptr;
-            sim.getCounter(i)->reserveForWalk(false);
+        if (!c || c->getType() == CustomerType::Express) continue;
+        if (sim.getCurrentTime() - c->getCheckInTime() > sim.getAutoEscalationTime()) {
+            c->setType(CustomerType::Express);
             c->setIsAutoEscalated(true);
             stats.recordAutoEscalation();
-            enqueueExpressCustomer(c);
         }
     }
     // FIFO arrival order means only a prefix can be overdue.
@@ -176,7 +184,8 @@ void Engine::assignCustomers()
             Customer* c = walking[i];
             sim.getCounter(i)->reserveForWalk(false);
             walking[i] = nullptr;
-            beginCheckout(i, c);
+            if (c->getType() == CustomerType::Express) enqueueExpressCustomer(c);
+            else beginCheckout(i, c);
         }
     }
     for (auto type : {CounterType::Express, CounterType::Standard}) {

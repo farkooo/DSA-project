@@ -5,7 +5,7 @@ FT ID CT WT ST ITEMS TOTAL STATUS
 [t=0] UNDO ignored: empty history
 [t=1] UPDATE 1 price=50 stock=0 -> OK
 [t=2] UNDO T1 customer 1 OK
-[t=2] FIND 1 -> 1 Milk Food price=50 stock=2
+[t=2] FIND 1 Milk price=50 stock=2
 
 
 --- Statistics ---
