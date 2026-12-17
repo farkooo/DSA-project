@@ -1,0 +1,28 @@
+FT ID CT WT ST ITEMS TOTAL STATUS
+2 1 0 0 2 2 20 UNDONE
+
+--- Operations Log ---
+[t=0] UNDO ignored: empty history
+[t=1] UPDATE 1 price=50 stock=0 -> OK
+[t=2] UNDO T1 customer 1 OK
+[t=2] FIND 1 -> 1 Milk Food price=50 stock=2
+
+
+--- Statistics ---
+Total customers: 1
+Express customers: 1
+Regular customers: 0
+Served customers: 1
+Unserved customers: 0
+Left customers: 0
+Total counters: 1
+Express counters: 1
+Standard counters: 0
+Average waiting time: 0
+Average service time: 2
+Auto-escalated Regular customers (%): 0
+Transactions created: 1
+Undone transactions: 1
+Total revenue: 0
+Total rejected units: 0
+Products ending with zero stock: none

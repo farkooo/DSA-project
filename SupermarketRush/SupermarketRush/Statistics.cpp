@@ -1,4 +1,6 @@
 #include "Statistics.h"
+#include "Product.h"
+#include <iostream>
 
 Statistics::Statistics()
 {
@@ -15,6 +17,9 @@ Statistics::Statistics()
 	totalCounters = 0;
 	expressCounters = 0;
 	standardCounters = 0;
+	transactionCount = 0;
+	undoneTransactionCount = 0;
+	revenue = 0;
 }
 
 void Statistics::recordCheckIn(bool isExpress)
@@ -40,6 +45,18 @@ void Statistics::recordCounter(bool isExpress)
 		expressCounters++;
 	else
 		standardCounters++;
+}
+
+void Statistics::recordTransaction(int billTotal)
+{
+	transactionCount++;
+	revenue += billTotal;
+}
+
+void Statistics::recordUndoneTransaction(int billTotal)
+{
+	undoneTransactionCount++;
+	revenue -= billTotal;
 }
 
 void Statistics::recordUnserved() { unservedCount++; }
@@ -78,4 +95,45 @@ double Statistics::getAutoEscalatedPercent() const
 	if (regularCustomers == 0)
 		return 0;
 	return 100.0 * autoEscalatedCount / regularCustomers;
+}
+
+int Statistics::getTransactionCount() const { return transactionCount; }
+int Statistics::getUndoneTransactionCount() const { return undoneTransactionCount; }
+int Statistics::getRevenue() const { return revenue; }
+
+void Statistics::writeReport(std::ostream& output,
+	const DoublyLinkedList<Product*>& zeroStockProducts) const
+{
+	output << "--- Statistics ---\n";
+	output << "Total customers: " << totalCustomers << "\n";
+	output << "Express customers: " << expressCustomers << "\n";
+	output << "Regular customers: " << regularCustomers << "\n";
+	output << "Served customers: " << servedCount << "\n";
+	output << "Unserved customers: " << unservedCount << "\n";
+	output << "Left customers: " << leftCount << "\n";
+	output << "Total counters: " << totalCounters << "\n";
+	output << "Express counters: " << expressCounters << "\n";
+	output << "Standard counters: " << standardCounters << "\n";
+	output << "Average waiting time: " << getAverageWait() << "\n";
+	output << "Average service time: " << getAverageService() << "\n";
+	output << "Auto-escalated Regular customers (%): " << getAutoEscalatedPercent() << "\n";
+	output << "Transactions created: " << transactionCount << "\n";
+	output << "Undone transactions: " << undoneTransactionCount << "\n";
+	output << "Total revenue: " << revenue << "\n";
+	output << "Total rejected units: " << rejectedUnits << "\n";
+	output << "Products ending with zero stock:";
+
+	if (zeroStockProducts.isEmpty())
+		output << " none";
+	else
+	{
+		const DoublyLinkedList<Product*>::Node* current = zeroStockProducts.getHead();
+		while (current != nullptr)
+		{
+			if (current->value != nullptr)
+				output << " " << current->value->getId();
+			current = current->next;
+		}
+	}
+	output << "\n";
 }

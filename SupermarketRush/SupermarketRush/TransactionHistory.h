@@ -5,6 +5,7 @@
 
 #include "LinkedStack.h"
 #include "Transaction.h"
+#include "Statistics.h"
 
 class TransactionHistory
 {
@@ -18,20 +19,55 @@ private:
 public:
 	TransactionHistory();
 	~TransactionHistory();
+	TransactionHistory(const TransactionHistory&) = delete;
+	TransactionHistory& operator=(const TransactionHistory&) = delete;
 
-	void commit(Transaction* t, int finishTime);
+	// Omar calls this when a service ends.
+	void commit(Transaction* t, int finishTime, Statistics& statistics);
 
-	Transaction* undoLast();
+	// Delete the returned transaction after restoring stock.
+	Transaction* undoLast(Statistics& statistics);
 
 	Transaction* peekLast() const;
 
 	bool isEmpty() const;
 
-	// getters
 	int getSize() const;
 	int getCreatedCount() const;
 	int getUndoneCount() const;
 	int getRevenue() const;
+	const Node<Transaction*>* getTop() const { return history.getTop(); }
+};
+
+class ProductCatalogue;
+class DoneCustomers;
+class Customer;
+
+struct UndoResult
+{
+	bool success;
+	int discardedLines;
+	int discardedUnits;
+	int executionTime;
+};
+
+class TransactionAdapter
+{
+private:
+	TransactionHistory& history;
+	Statistics& statistics;
+	DoneCustomers& doneCustomers;
+
+public:
+	TransactionAdapter(TransactionHistory& history, Statistics& statistics, DoneCustomers& doneCustomers);
+
+	bool recordCompletion(Customer* customer, int counterId, int finishTime, const PurchaseResult& result);
+
+	bool recordUnserved(Customer* customer);
+
+	void recordRejectedUnits(int count);
+
+	UndoResult undoLastTransaction(ProductCatalogue& catalogue, int executionTime);
 };
 
 #endif

@@ -144,6 +144,20 @@ bool InputLoader::loadProductsAndEvents(std::istream& input, InputData& data,
         data.getEvents().enqueue(event);
     }
 
+    if (switchMode) {
+        int n = data.getSimulation().getCounterCount();
+        data.allocateDistances(n);
+        for (int i = 0; i < n; ++i) {
+            if (!readRecord(input, record, lineNumber, error)) return false;
+            for (int j = 0; j < n; ++j) {
+                int distance;
+                if (!(record >> distance) || distance < 0 || (i == j && distance != 0))
+                    return fail(error, lineNumber, "invalid distance.");
+                data.setDistance(size_t(i) * n + j, distance);
+            }
+            if (!atEnd(record)) return fail(error, lineNumber, "extra distance.");
+        }
+    }
     std::string extra;
     while (std::getline(input, extra)) {
         ++lineNumber;

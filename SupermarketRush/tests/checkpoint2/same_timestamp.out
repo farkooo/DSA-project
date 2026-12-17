@@ -1,0 +1,27 @@
+FT ID CT WT ST ITEMS TOTAL STATUS
+4 1 0 0 4 2 90 OK
+
+--- Operations Log ---
+[t=0] ADD 106 Cheese -> OK
+[t=0] RESTOCK 106 +10 -> OK
+[t=0] UNDO ignored: empty history
+
+
+--- Statistics ---
+Total customers: 1
+Express customers: 0
+Regular customers: 1
+Served customers: 1
+Unserved customers: 0
+Left customers: 0
+Total counters: 1
+Express counters: 0
+Standard counters: 1
+Average waiting time: 0
+Average service time: 4
+Auto-escalated Regular customers (%): 0
+Transactions created: 1
+Undone transactions: 0
+Total revenue: 90
+Total rejected units: 0
+Products ending with zero stock: none

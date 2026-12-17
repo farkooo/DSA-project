@@ -4,11 +4,7 @@
 #include "Event.h"
 #include "DoublyLinkedList.h"
 
-// Requested cart contents from the input file, not accepted sale lines.
-struct CartLine {
-    int productId;
-    int quantity;
-};
+#include "CartLine.h"
 
 class CheckInEvent : public Event {
 private:

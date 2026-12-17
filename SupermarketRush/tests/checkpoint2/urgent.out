@@ -1,0 +1,26 @@
+FT ID CT WT ST ITEMS TOTAL STATUS
+4 1 0 0 4 4 40 OK
+5 3 1 3 1 1 10 OK
+7 2 0 5 2 2 20 OK
+
+--- Operations Log ---
+
+
+--- Statistics ---
+Total customers: 3
+Express customers: 0
+Regular customers: 3
+Served customers: 3
+Unserved customers: 0
+Left customers: 0
+Total counters: 1
+Express counters: 1
+Standard counters: 0
+Average waiting time: 2.66667
+Average service time: 2.33333
+Auto-escalated Regular customers (%): 0
+Transactions created: 3
+Undone transactions: 0
+Total revenue: 70
+Total rejected units: 0
+Products ending with zero stock: none
