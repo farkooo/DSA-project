@@ -3,6 +3,8 @@
 #ifndef SALE_LINE_
 #define SALE_LINE_
 
+#include "DoublyLinkedList.h"
+
 class SaleLine
 {
 public:
@@ -28,6 +30,14 @@ public:
 	{
 		return acceptedQuantity * unitPrice;
 	}
+};
+
+struct PurchaseResult
+{
+	int acceptedItems;
+	int rejectedUnits;
+	int billTotal;
+	DoublyLinkedList<SaleLine> acceptedLines;
 };
 
 #endif

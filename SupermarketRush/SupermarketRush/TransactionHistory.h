@@ -22,11 +22,11 @@ public:
 	TransactionHistory(const TransactionHistory&) = delete;
 	TransactionHistory& operator=(const TransactionHistory&) = delete;
 
-	// Omar: call this when a service finishes.
+	// Omar calls this when a service ends.
 	void commit(Transaction* t, int finishTime, Statistics& statistics);
 
-	// Yousef: call this for event Z. A nullptr means there is nothing to undo.
-	// Tarek: restore the accepted lines. Log and skip products that no longer exist.
+	// Yousef calls this for event Z. It returns nullptr if history is empty.
+	// Tarek restores each accepted line and logs any product that is missing.
 	// Delete the returned transaction after restoring stock.
 	Transaction* undoLast(Statistics& statistics);
 
@@ -34,11 +34,41 @@ public:
 
 	bool isEmpty() const;
 
-	// getters
 	int getSize() const;
 	int getCreatedCount() const;
 	int getUndoneCount() const;
 	int getRevenue() const;
+};
+
+class ProductCatalogue;
+class DoneCustomers;
+class Customer;
+
+struct UndoResult
+{
+	bool success;
+	int discardedLines;
+	int discardedUnits;
+	int executionTime;
+};
+
+class TransactionAdapter
+{
+private:
+	TransactionHistory& history;
+	Statistics& statistics;
+	DoneCustomers& doneCustomers;
+
+public:
+	TransactionAdapter(TransactionHistory& history, Statistics& statistics, DoneCustomers& doneCustomers);
+
+	bool recordCompletion(Customer* customer, int counterId, int finishTime, const PurchaseResult& result);
+
+	bool recordUnserved(Customer* customer);
+
+	void recordRejectedUnits(int count);
+
+	UndoResult undoLastTransaction(ProductCatalogue& catalogue, int executionTime);
 };
 
 #endif

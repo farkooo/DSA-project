@@ -116,8 +116,7 @@ void Statistics::writeReport(std::ostream& output,
 	output << "Standard counters: " << standardCounters << "\n";
 	output << "Average waiting time: " << getAverageWait() << "\n";
 	output << "Average service time: " << getAverageService() << "\n";
-	output << "Auto-escalated Regular customers (%): "
-		<< getAutoEscalatedPercent() << "\n";
+	output << "Auto-escalated Regular customers (%): " << getAutoEscalatedPercent() << "\n";
 	output << "Transactions created: " << transactionCount << "\n";
 	output << "Undone transactions: " << undoneTransactionCount << "\n";
 	output << "Total revenue: " << revenue << "\n";

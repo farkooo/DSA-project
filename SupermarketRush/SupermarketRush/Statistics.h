@@ -31,7 +31,6 @@ private:
 public:
 	Statistics();
 
-	// adders/setters
 	void recordCheckIn(bool isExpress);
 	void recordServed(int waitTime, int serviceTime);
 	void recordUnserved();
@@ -42,7 +41,6 @@ public:
 	void recordTransaction(int billTotal);
 	void recordUndoneTransaction(int billTotal);
 
-	// getters
 	int getTotalCustomers() const;
 	int getExpressCustomers() const;
 	int getRegularCustomers() const;
@@ -61,10 +59,8 @@ public:
 	int getUndoneTransactionCount() const;
 	int getRevenue() const;
 
-	// Tarek: pass the products that have zero stock at the end.
-	// Yousef: write this after the customer lines and event log.
-	void writeReport(std::ostream& output,
-		const DoublyLinkedList<Product*>& zeroStockProducts) const;
+	// Tarek passes products with zero stock. Yousef writes this at the end of the report.
+	void writeReport(std::ostream& output, const DoublyLinkedList<Product*>& zeroStockProducts) const;
 };
 
 #endif

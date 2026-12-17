@@ -5,8 +5,7 @@
 
 #include "DoublyLinkedList.h"
 #include "SaleLine.h"
-
-class Customer; // Yehya (it's a class till i include from Customer.h file)
+#include "Customer.h"
 
 class Transaction
 {
@@ -24,11 +23,9 @@ public:
 
 	void addLine(int productID, int Qty, int unitPrice);
 
-	// setters
 	void setNumber(int n);
 	void setFinishTime(int t);
 
-	// getters
 	int getNumber() const;
 	int getCustomerID() const;
 	Customer* getCustomer() const;
