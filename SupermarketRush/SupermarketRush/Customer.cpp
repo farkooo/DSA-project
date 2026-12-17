@@ -60,3 +60,4 @@ void Customer::setStatus(CustomerStatus newStatus) { status = newStatus; }
 void Customer::setIsAutoEscalated(bool flag) { isAutoEscalated = flag; }
 void Customer::setIsUndone(bool flag) { isUndone = flag; }
 void Customer::setAssignedCounterId(int counterId) { assignedCounterId = counterId; }
+void Customer::addWaitTime(int extraWait) { waitTime += extraWait; }
