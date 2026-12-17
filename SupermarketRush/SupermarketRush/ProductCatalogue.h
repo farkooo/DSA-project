@@ -26,7 +26,6 @@ private:
     static bool comesBefore(const Product* a, const Product* b, char key, char order);
 
 public:
-    const auto* getHead() const { return products.getHead(); }
     ProductCatalogue();
     ProductCatalogue(const ProductCatalogue&) = delete;
     ProductCatalogue& operator=(const ProductCatalogue&) = delete;

@@ -50,6 +50,14 @@ public:
         return head;
     }
 
+    const Node* getTail() const {
+        return tail;
+    }
+
+    Node* getTail() {
+        return tail;
+    }
+
     void append(const T& value) {
         Node* node = new Node(value);
         if (size == 0) {
