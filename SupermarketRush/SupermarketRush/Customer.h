@@ -71,4 +71,5 @@ public:
     void setIsAutoEscalated(bool flag);
     void setIsUndone(bool flag);
     void setAssignedCounterId(int counterId);
+    void addWaitTime(int extraWait);
 };

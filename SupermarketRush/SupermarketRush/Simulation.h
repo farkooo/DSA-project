@@ -1,5 +1,6 @@
 #pragma once
 #include "Counter.h"
+#include "CustomerQueueManager.h"
 
 class Simulation
 {
@@ -14,6 +15,8 @@ private:
 
     int counterCount;
     Counter** counters;
+    CustomerQueueManager queueManager;
+
 public:
     Simulation(int numberOfCounters,
         int pay, int bag,
@@ -25,7 +28,8 @@ public:
         standardPerItemDuration(ps),
         autoEscalationTime(autoE),
         counterCount(numberOfCounters),
-        counters(new Counter* [numberOfCounters] {})
+        counters(new Counter* [numberOfCounters] {}),
+        queueManager(numberOfCounters)
     {
     }
     ~Simulation()
@@ -76,4 +80,7 @@ public:
     int getExpressPerItemDuration() const { return expressPerItemDuration; }
     int getStandardPerItemDuration() const { return standardPerItemDuration; }
     int getAutoEscalationTime() const { return autoEscalationTime; }
+
+    CustomerQueueManager& getQueueManager() { return queueManager; }
+    const CustomerQueueManager& getQueueManager() const { return queueManager; }
 };
