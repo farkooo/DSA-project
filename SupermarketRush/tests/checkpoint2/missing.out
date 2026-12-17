@@ -1,0 +1,27 @@
+FT ID CT WT ST ITEMS TOTAL STATUS
+1 2 0 0 1 1 10 UNDONE
+
+--- Operations Log ---
+[t=1] DELETE 1 -> OK
+[t=1] UNDO T1 customer 2 discarded 1 of missing product 1 OK
+[t=8] FIND 1 -> not found
+
+
+--- Statistics ---
+Total customers: 2
+Express customers: 1
+Regular customers: 1
+Served customers: 1
+Unserved customers: 1
+Left customers: 0
+Total counters: 1
+Express counters: 1
+Standard counters: 0
+Average waiting time: 0
+Average service time: 1
+Auto-escalated Regular customers (%): 0
+Transactions created: 1
+Undone transactions: 1
+Total revenue: 0
+Total rejected units: 1
+Products ending with zero stock: none

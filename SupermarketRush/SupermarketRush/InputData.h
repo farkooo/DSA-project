@@ -9,6 +9,7 @@
 class InputData {
 private:
     Simulation simulation;
+    int* distances = nullptr;
     ProductCatalogue catalogue;
     Queue<Event*> events;
 
@@ -19,7 +20,12 @@ public:
     InputData(const InputData&) = delete;
     InputData& operator=(const InputData&) = delete;
 
+    const int* getDistances() const { return distances; }
+    void allocateDistances(int n) { distances = new int[size_t(n) * n]; }
+    void setDistance(size_t i, int value) { distances[i] = value; }
+
     ~InputData() {
+        delete[] distances;
         Event* event = nullptr;
         while (events.dequeue(event))
             delete event;

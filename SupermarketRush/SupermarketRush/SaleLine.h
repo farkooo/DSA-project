@@ -3,6 +3,8 @@
 #ifndef SALE_LINE_
 #define SALE_LINE_
 
+#include "DoublyLinkedList.h"
+
 class SaleLine
 {
 public:

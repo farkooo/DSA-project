@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -139,6 +139,9 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Engine.cpp" />
+    <ClCompile Include="Display.cpp" />
+    <ClInclude Include="Engine.h" />
     <ClCompile Include="DoneCustomers.cpp" />
     <ClCompile Include="ProductEventHandler.cpp" />
     <ClCompile Include="Statistics.cpp" />
@@ -147,15 +150,17 @@
     <ClCompile Include="Customer.cpp" />
     <ClCompile Include="Product.cpp" />
     <ClCompile Include="ProductCatalogue.cpp" />
+    <ClCompile Include="InputLoader.cpp" />
     <ClCompile Include="SupermarketRush.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\..\..\..\..\Downloads\ProductCatalogueTests.h" />
     <ClInclude Include="DoneCustomers.h" />
     <ClInclude Include="LinkedStack.h" />
     <ClInclude Include="Node.h" />
     <ClInclude Include="ProductEventHandler.h" />
     <ClInclude Include="PurchaseResult.h" />
+    <ClInclude Include="ProductCatalogue.h" />
+    <ClInclude Include="CustomerQueueManager.h" />
     <ClInclude Include="SaleLine.h" />
     <ClInclude Include="StackADT.h" />
     <ClInclude Include="Statistics.h" />

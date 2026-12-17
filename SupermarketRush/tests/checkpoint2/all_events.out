@@ -1,0 +1,40 @@
+FT ID CT WT ST ITEMS TOTAL STATUS
+9 2 1 0 8 2 20 UNDONE
+14 1 1 1 12 3 60 OK
+
+--- Operations Log ---
+[t=3] ADD 103 Rice -> OK
+[t=4] DELETE 102 -> OK
+[t=5] UPDATE 101 price=28 stock=35 -> OK
+[t=6] RESTOCK 101 +10 -> OK
+[t=7] FIND 101 -> 101 Milk Dairy price=28 stock=45
+[t=7] FIND Milk -> 101 Milk Dairy price=28 stock=45
+[t=8] SORT P A -> OK
+[t=8] SORT S D -> OK
+[t=9] UNDO T1 customer 2 discarded 2 of missing product 102 OK
+
+--- Sort Report (t=8): price, ascending ---
+101 Milk 28 45
+103 Rice 60 10
+--- Sort Report (t=8): stock, descending ---
+101 Milk 28 45
+103 Rice 60 10
+
+--- Statistics ---
+Total customers: 2
+Express customers: 1
+Regular customers: 1
+Served customers: 2
+Unserved customers: 0
+Left customers: 0
+Total counters: 2
+Express counters: 1
+Standard counters: 1
+Average waiting time: 0.5
+Average service time: 10
+Auto-escalated Regular customers (%): 0
+Transactions created: 2
+Undone transactions: 1
+Total revenue: 60
+Total rejected units: 0
+Products ending with zero stock: none
