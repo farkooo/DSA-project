@@ -3,19 +3,27 @@
 #include <string>
 #include "Product.h"
 #include "DoublyLinkedList.h"
+#include "PurchaseResult.h"
 
-// ProductCatalogue catalogue;                                      // creates an empty product catalogue
-// catalogue.addProduct(101, "Milk", "Dairy", 25, 40);              // creates & adds a Product on the heap; returns false if ID exists or price <= 0 / stock < 0
-// Product* p = catalogue.findById(101);                            // returns Product* with ID 101, or nullptr if not found (always check != nullptr!)
-// Product* p2 = catalogue.findByExactName("Milk");                 // returns Product* named "Milk", or nullptr if not found (always check != nullptr!)
-// catalogue.updatePriceAndStock(101, 28, 35);                      // sets new unitPrice and stock for ID 101; returns false if missing or invalid
-// catalogue.restock(101, 10);                                      // adds 10 units to ID 101's stock; returns false if missing or amount <= 0
-// catalogue.removeById(101);                                       // removes ID 101 from list and deletes its Product object; returns false if missingg
+class Customer;
+class Transaction;
+
+struct UndoRestoreResult {
+    long long restoredUnits = 0;
+    long long unrestoredUnits = 0;
+    DoublyLinkedList<SaleLine> missingLines;
+
+    UndoRestoreResult() = default;
+    UndoRestoreResult(const UndoRestoreResult&) = delete;
+    UndoRestoreResult& operator=(const UndoRestoreResult&) = delete;
+};
 
 using namespace std;
 class ProductCatalogue {
 private:
     DoublyLinkedList<Product*> products;
+
+    static bool comesBefore(const Product* a, const Product* b, char key, char order);
 
 public:
     ProductCatalogue();
@@ -29,4 +37,13 @@ public:
     bool updatePriceAndStock(int id, int unitPrice, int stock);
     bool restock(int id, int amount);
     bool removeById(int id);
+
+    
+    int getProductCount() const;
+    const DoublyLinkedList<Product*>::Node* getHead() const;
+
+    PurchaseResult* preparePurchase(const Customer& customer);
+    void restoreStock(const Transaction& tx, UndoRestoreResult& out);
+    Product** createSortedView(char key, char order, int& outCount) const;
+    void getLowOrZeroStock(int lowThreshold, DoublyLinkedList<Product*>& outList) const;
 };

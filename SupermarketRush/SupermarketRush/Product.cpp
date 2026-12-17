@@ -14,10 +14,11 @@ Product::Product(int id, const string& name, const string& category, int unitPri
     this->id = id;
     this->name = name;
     this->category = category;
+    this->unitPrice = 0;
+    this->stock = 0;
     setUnitPrice(unitPrice);
     setStock(stock);
 }
-
 int Product::getId() const {
     return id;
 }
@@ -53,16 +54,10 @@ void Product::setUnitPrice(int unitPrice) {
     if (unitPrice > 0) {
         this->unitPrice = unitPrice;
     }
-    else {
-        this->unitPrice = 0;
-    }
 }
 
 void Product::setStock(int stock) {
     if (stock >= 0) {
         this->stock = stock;
-    }
-    else {
-        this->stock = 0;
     }
 }
