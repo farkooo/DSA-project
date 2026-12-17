@@ -1,35 +1,47 @@
-﻿#include <iostream>
-#include <string>
 #include "InputLoader.h"
+#include "Engine.h"
+#include <fstream>
+#include <filesystem>
+using namespace std;
 
-int main(int argc, char* argv[]) {
-    if (argc > 2) {
-        std::cerr << "Usage: SupermarketRush <input-file>\n";
-        return 1;
-    }
-
-    std::string filename;
-    if (argc == 2)
-        filename = argv[1];
+int main(int argc, char* argv[])
+{
+    string path, mode="silent";
+    if (argc > 1) path=argv[1];
     else {
-        std::cout << "Input file: ";
-        std::getline(std::cin, filename);
+        cout << "Input file: ";
+        getline(cin,path);
+        cout << "Mode (silent, console, gui; append +switch for distance table): ";
+        getline(cin,mode);
+        if (mode.empty()) mode="silent";
     }
-
-    InputLoader loader;
-    std::string error;
-    InputData* data = loader.load(filename, error);
-    if (data == nullptr) {
-        std::cerr << error << '\n';
+    if (argc > 2) mode=argv[2];
+    bool switching=mode.ends_with("+switch");
+    if (switching) mode.resize(mode.size()-7);
+    if (mode!="silent" && mode!="console" && mode!="gui") {
+        cerr << "Unknown mode\n";
         return 1;
     }
-
-    std::cout << "Input loaded successfully.\n"
-        << "Counters: " << data->getSimulation().getCounterCount() << '\n'
-        << "Pending events: " << data->getEvents().getSize() << '\n';
-
-    // Checkpoint 2 will run the engine using these same loaded objects.
+    string error;
+    InputLoader loader(switching);
+    InputData* data=loader.load(path,error);
+    if (!data) { cerr << error << '\n'; return 1; }
+    string output=argc>3 ? argv[3] : path+".output.txt";
+    int result=0;
+    {
+        Engine engine(*data);
+        if (mode=="gui") engine.showWindow();
+        // Closing the display early completes the remaining ticks silently.
+        engine.run(mode=="console");
+        if (filesystem::exists(output) && filesystem::equivalent(path,output)) { cerr<<"Choose a different output file\n"; result=1; }
+        else {
+            ofstream file(output);
+            engine.writeOutput(file);
+            file.close();
+            if (!file) { cerr<<"Could not write "<<output<<'\n'; result=1; }
+            else cout<<"Report: "<<output<<'\n';
+        }
+    }
     delete data;
-    return 0;
+    return result;
 }
-

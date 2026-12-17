@@ -1,0 +1,33 @@
+FT ID CT WT ST ITEMS TOTAL STATUS
+5 2 0 0 5 3 60 OK
+8 1 0 0 8 3 30 OK
+10 4 1 6 3 1 10 OK
+14 3 1 7 6 2 20 OK
+16 6 2 10 4 2 20 OK
+21 5 2 15 4 1 20 OK
+
+--- Operations Log ---
+[t=3] SORT S D -> OK
+
+--- Sort Report (t=3): stock, descending ---
+1 Milk 10 17
+2 Rice 20 1
+
+--- Statistics ---
+Total customers: 6
+Express customers: 3
+Regular customers: 3
+Served customers: 6
+Unserved customers: 0
+Left customers: 0
+Total counters: 2
+Express counters: 1
+Standard counters: 1
+Average waiting time: 6.33333
+Average service time: 5
+Auto-escalated Regular customers (%): 66.6667
+Transactions created: 6
+Undone transactions: 0
+Total revenue: 160
+Total rejected units: 2
+Products ending with zero stock: 2

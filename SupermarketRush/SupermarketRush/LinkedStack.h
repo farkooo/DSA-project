@@ -69,6 +69,7 @@ public:
 		while (pop(temp))
 			continue;
 	}
+    const Node<T>* getTop() const { return top; }
 };
 
 #endif

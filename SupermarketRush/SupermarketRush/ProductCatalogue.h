@@ -18,6 +18,7 @@ private:
     DoublyLinkedList<Product*> products;
 
 public:
+    const auto* getHead() const { return products.getHead(); }
     ProductCatalogue();
     ProductCatalogue(const ProductCatalogue&) = delete;
     ProductCatalogue& operator=(const ProductCatalogue&) = delete;

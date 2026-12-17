@@ -25,8 +25,6 @@ public:
 	// Omar calls this when a service ends.
 	void commit(Transaction* t, int finishTime, Statistics& statistics);
 
-	// Yousef calls this for event Z. It returns nullptr if history is empty.
-	// Tarek restores each accepted line and logs any product that is missing.
 	// Delete the returned transaction after restoring stock.
 	Transaction* undoLast(Statistics& statistics);
 
@@ -38,6 +36,7 @@ public:
 	int getCreatedCount() const;
 	int getUndoneCount() const;
 	int getRevenue() const;
+    const auto* getTop() const { return history.getTop(); }
 };
 
 class ProductCatalogue;

@@ -17,9 +17,10 @@ public:
 
 	void add(Customer* c);
 
-	// Yousef writes these lines to the output file.
+	// Yousef: write these customer lines to the output file.
 	void writeLines(std::ostream& output);
 
+	// getters
 	int getCount() const;
 	const DoublyLinkedList<Customer*>::Node* getHead() const;
 
