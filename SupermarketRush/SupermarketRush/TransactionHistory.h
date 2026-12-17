@@ -36,7 +36,7 @@ public:
 	int getCreatedCount() const;
 	int getUndoneCount() const;
 	int getRevenue() const;
-    const auto* getTop() const { return history.getTop(); }
+	const Node<Transaction*>* getTop() const { return history.getTop(); }
 };
 
 class ProductCatalogue;

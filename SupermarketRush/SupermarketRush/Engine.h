@@ -22,6 +22,8 @@ class Engine
     int n;
     std::ostringstream log, reports;
 
+    std::string transactionPanelText() const;
+    std::string statisticsPanelText() const;
     void handleCustomer(Event* event);
     void handleProduct(Event* event);
     void undo();

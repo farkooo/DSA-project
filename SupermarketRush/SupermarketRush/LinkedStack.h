@@ -63,13 +63,14 @@ public:
 		return count;
 	}
 
+	const Node<T>* getTop() const { return top; }
+
 	~LinkedStack()
 	{
 		T temp;
 		while (pop(temp))
 			continue;
 	}
-    const Node<T>* getTop() const { return top; }
 };
 
 #endif

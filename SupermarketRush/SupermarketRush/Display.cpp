@@ -9,6 +9,48 @@ static string label(Customer* c)
     return type + to_string(c->getId()) + "(" + to_string(c->getTotalRequestedItems()) + ") ";
 }
 
+string Engine::transactionPanelText() const
+{
+    ostringstream out;
+    out << "HISTORY    Latest first\n";
+    const Node<Transaction*>* current = history.getTop();
+
+    while (current != nullptr) {
+        const Transaction* transaction = current->getItem();
+        out << "T" << transaction->getNumber()
+            << "    Customer " << transaction->getCustomerID()
+            << "    Counter " << transaction->getCounterNumber()
+            << "    Finished " << transaction->getFinishTime()
+            << "    Bill " << transaction->getBillTotal() << '\n';
+        current = current->getNext();
+    }
+
+    return out.str();
+}
+
+string Engine::statisticsPanelText() const
+{
+    ostringstream out;
+    out << "STATISTICS\n";
+    out << "Customers " << stats.getTotalCustomers()
+        << "    Express " << stats.getExpressCustomers()
+        << "    Regular " << stats.getRegularCustomers() << '\n';
+    out << "Counters " << stats.getTotalCounters()
+        << "    Express " << stats.getExpressCounters()
+        << "    Standard " << stats.getStandardCounters() << '\n';
+    out << "Served " << stats.getServedCount()
+        << "    Unserved " << stats.getUnservedCount()
+        << "    Left " << stats.getLeftCount() << '\n';
+    out << "Average wait " << stats.getAverageWait()
+        << "    Average service " << stats.getAverageService() << '\n';
+    out << "Auto-escalated " << stats.getAutoEscalatedPercent() << "%\n";
+    out << "Transactions " << stats.getTransactionCount()
+        << "    Undone " << stats.getUndoneTransactionCount()
+        << "    Revenue " << stats.getRevenue() << '\n';
+    out << "Rejected units " << stats.getRejectedUnits() << '\n';
+    return out.str();
+}
+
 string Engine::snapshot() const
 {
     ostringstream out;
@@ -49,13 +91,8 @@ string Engine::snapshot() const
             << item->getId() << "   " << item->getName() << "    Stock " << stock
             << "    Price " << item->getUnitPrice() << '\n';
     }
-    out << "HISTORY    Latest first\n";
-    for (auto p=history.getTop(); p; p=p->getNext()) {
-        Transaction* t=p->getItem();
-        out << "T" << t->getNumber() << "    Customer " << t->getCustomerID()
-            << "    Counter " << t->getCounterNumber() << "    Finished " << t->getFinishTime()
-            << "    Bill " << t->getBillTotal() << '\n';
-    }
+    out << transactionPanelText();
+    out << statisticsPanelText();
     return out.str();
 }
 
@@ -79,7 +116,8 @@ class Window
         string line;
         while (getline(lines,line)) {
             COLORREF bg=RGB(242,246,250), ink=RGB(25,44,65);
-            if (line.starts_with("CHECKOUT") || line.starts_with("INVENTORY") || line.starts_with("HISTORY")) {
+            if (line.starts_with("CHECKOUT") || line.starts_with("INVENTORY") || line.starts_with("HISTORY") || line.starts_with("STATISTICS")) 
+            {
                 bg=RGB(27,54,81);
                 ink=RGB(255,255,255);
             } else if (line.starts_with("C")) {
