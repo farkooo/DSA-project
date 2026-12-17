@@ -1,4 +1,5 @@
 #include "Engine.h"
+#include "ProductEventHandler.h"
 using namespace std;
 
 Engine::Engine(InputData& input) : data(input), sim(input.getSimulation())
@@ -119,26 +120,28 @@ void Engine::beginCheckout(int index, Customer* c)
 {
     Counter* counter = sim.getCounter(index);
     if (!counter || !counter->isAvailable() || !c || reserved(index)) return;
-    int accepted = 0;
-    // Keep accepted prices and quantities until the transaction is committed.
-    Transaction* bill = new Transaction(c->getId(), c, counter->getId());
-    for (auto p = c->getCart().getHead(); p; p = p->next) {
-        Product* product = data.getCatalogue().findById(p->value.productId);
-        if (!product) continue;
-        int units = p->value.quantity;
-        if (units > product->getStock()) units = product->getStock();
-        if (units == 0) continue;
-        product->setStock(product->getStock() - units);
-        bill->addLine(product->getId(), units, product->getUnitPrice());
-        accepted += units;
-    }
-    stats.addRejectedUnits(c->getTotalRequestedItems() - accepted);
-    if (accepted == 0) {
+    PurchaseResult* purchase = data.getCatalogue().preparePurchase(*c);
+    if (!purchase) {
+        stats.addRejectedUnits(c->getTotalRequestedItems());
         c->setStatus(CustomerStatus::Unserved);
         stats.recordUnserved();
-        delete bill;
         return;
     }
+    stats.addRejectedUnits(purchase->rejectedUnits);
+    if (purchase->acceptedItems == 0) {
+        c->setStatus(CustomerStatus::Unserved);
+        stats.recordUnserved();
+        delete purchase;
+        return;
+    }
+
+    Transaction* bill = new Transaction(c->getId(), c, counter->getId());
+    for (auto p = purchase->acceptedLines.getHead(); p; p = p->next) {
+        bill->addLine(p->value.productID, p->value.acceptedQuantity, p->value.unitPrice);
+    }
+    int accepted = purchase->acceptedItems;
+    int billTotal = purchase->billTotal;
+    delete purchase;
     int time = sim.getCurrentTime();
     int duration = sim.calculateServiceTime(accepted, counter->getType());
     counter->startService(c, time, duration);
@@ -148,7 +151,7 @@ void Engine::beginCheckout(int index, Customer* c)
     c->setServiceTime(duration);
     c->setFinishTime(counter->getFinishTime());
     c->setAcceptedItems(accepted);
-    c->setBillTotal(bill->getBillTotal());
+    c->setBillTotal(billTotal);
     c->setStatus(CustomerStatus::InService);
 }
 
@@ -230,11 +233,10 @@ void Engine::undo()
     Transaction* t = history.undoLast(stats);
     if (!t) { log << "UNDO ignored: empty history\n"; return; }
     log << "UNDO T" << t->getNumber() << " customer " << t->getCustomerID();
-    for (auto p = t->getFirstLine(); p; p = p->next) {
-        auto& line = p->value;
-        if (!data.getCatalogue().restock(line.productID, line.acceptedQuantity))
-            log << " discarded " << line.acceptedQuantity << " of missing product " << line.productID;
-    }
+    UndoRestoreResult restored;
+    data.getCatalogue().restoreStock(*t, restored);
+    for (auto p = restored.missingLines.getHead(); p; p = p->next)
+        log << " discarded " << p->value.acceptedQuantity << " of missing product " << p->value.productID;
     log << " OK\n";
     delete t;
 }
@@ -248,11 +250,11 @@ void Engine::processEventsAt(int time)
         auto type = event->getType();
         if (type == EventType::CheckIn || type == EventType::Leave || type == EventType::Urgent)
             handleCustomer(event);
-        else {
+        else if (type == EventType::Undo) {
             log << "[t=" << time << "] ";
-            if (type == EventType::Undo) undo();
-            else handleProduct(event);
+            undo();
         }
+        else handleProduct(event);
         delete event;
     }
 }
@@ -299,97 +301,15 @@ void Engine::writeOutput(ostream& out)
     stats.writeReport(out, empty);
 }
  
-void Engine::sortReport(SortEvent* e)
-{
-    int count = 0;
-    auto head = data.getCatalogue().getHead();
-    for (auto p = head; p; p = p->next) ++count;
-    Product** items = new Product*[count];
-    int i = 0;
-    bool price = e->getKey() == 'P';
-    bool ascending = e->getOrder() == 'A';
-    // Insertion sort on pointers keeps the catalogue order unchanged.
-    for (auto p = head; p; p = p->next) {
-        Product* item = p->value;
-        int j = i++;
-        while (j > 0) {
-            Product* prev = items[j-1];
-            int a = price ? item->getUnitPrice() : item->getStock();
-            int b = price ? prev->getUnitPrice() : prev->getStock();
-            bool before = a == b ? item->getId() < prev->getId() : (ascending ? a < b : a > b);
-            if (!before) break;
-            items[j] = items[j-1];
-            --j;
-        }
-        items[j] = item;
-    }
-    reports << "--- Sort Report (t=" << e->getTimestamp() << "): "
-            << (price ? "price" : "stock") << (ascending ? ", ascending" : ", descending") << " ---\n";
-    for (i = 0; i < count; ++i)
-        reports << items[i]->getId() << ' ' << items[i]->getName() << ' '
-                << items[i]->getUnitPrice() << ' ' << items[i]->getStock() << '\n';
-    delete[] items;
-}
-
 void Engine::handleProduct(Event* event)
 {
-    auto& catalogue = data.getCatalogue();
-    bool ok = false;
-    string reason = "missing product";
-    switch (event->getType()) {
-    case EventType::AddProduct: {
-        auto e = static_cast<AddProductEvent*>(event);
-        log << "ADD " << e->getProductId() << ' ' << e->getName();
-        reason = catalogue.findById(e->getProductId()) ? "duplicate ID" : "invalid price or stock";
-        ok = catalogue.addProduct(e->getProductId(),e->getName(),e->getCategory(),e->getUnitPrice(),e->getStock());
-        break;
-    }
-    case EventType::DeleteProduct: {
-        int id = static_cast<DeleteProductEvent*>(event)->getProductId();
-        log << "DELETE " << id;
-        ok = catalogue.removeById(id);
-        break;
-    }
-    case EventType::UpdateProduct: {
-        auto e = static_cast<UpdateProductEvent*>(event);
-        log << "UPDATE " << e->getProductId() << " price=" << e->getUnitPrice() << " stock=" << e->getStock();
-        if (e->getUnitPrice() <= 0 || e->getStock() < 0) reason = "invalid price or stock";
-        ok = catalogue.updatePriceAndStock(e->getProductId(),e->getUnitPrice(),e->getStock());
-        break;
-    }
-    case EventType::Restock: {
-        auto e = static_cast<RestockEvent*>(event);
-        log << "RESTOCK " << e->getProductId() << " +" << e->getQuantity();
-        if (e->getQuantity() <= 0) reason = "invalid quantity";
-        ok = catalogue.restock(e->getProductId(),e->getQuantity());
-        break;
-    }
-    case EventType::FindById:
-    case EventType::FindByName: {
-        Product* p;
-        if (event->getType() == EventType::FindById) {
-            int id = static_cast<FindByIdEvent*>(event)->getProductId();
-            log << "FIND " << id;
-            p = catalogue.findById(id);
-        } else {
-            auto& name = static_cast<FindByNameEvent*>(event)->getName();
-            log << "FIND " << name;
-            p = catalogue.findByExactName(name);
-        }
-        if (p) log << " -> " << p->getId() << ' ' << p->getName() << ' ' << p->getCategory()
-                   << " price=" << p->getUnitPrice() << " stock=" << p->getStock() << '\n';
-        else log << " -> not found\n";
+    string output;
+    handleProductEvent(data.getCatalogue(), event, output);
+    if (event->getType() == EventType::Sort) {
+        auto e = static_cast<SortEvent*>(event);
+        log << "[t=" << e->getTimestamp() << "] SORT " << e->getKey() << ' ' << e->getOrder() << " -> OK\n";
+        reports << output;
         return;
     }
-    case EventType::Sort: {
-        auto e = static_cast<SortEvent*>(event);
-        log << "SORT " << e->getKey() << ' ' << e->getOrder();
-        sortReport(e);
-        ok = true;
-        break;
-    }
-    default: return;
-    }
-    if (ok) log << " -> OK\n";
-    else log << " -> rejected: " << reason << '\n';
+    log << output << '\n';
 }
