@@ -1,0 +1,39 @@
+FT ID CT WT ST ITEMS TOTAL STATUS
+13 2 4 0 9 3 90 UNDONE
+15 1 3 0 12 3 60 OK
+21 5 10 3 8 2 10 OK
+30 3 6 0 24 9 195 OK
+
+--- Operations Log ---
+[t=5] ADD 106 Cheese -> OK
+[t=7] RESTOCK 105 +10 -> OK
+[t=8] UPDATE 101 price=28 stock=35 -> OK
+[t=13] SORT P A -> OK
+[t=14] UNDO T1 customer 2 OK
+
+--- Sort Report (t=13): price, ascending ---
+104 Eggs 5 94
+102 Bread 10 29
+101 Milk 28 35
+105 Juice 30 11
+106 Cheese 45 19
+103 Rice 60 13
+
+--- Statistics ---
+Total customers: 5
+Express customers: 1
+Regular customers: 4
+Served customers: 4
+Unserved customers: 0
+Left customers: 1
+Total counters: 3
+Express counters: 1
+Standard counters: 2
+Average waiting time: 0.75
+Average service time: 13.25
+Auto-escalated Regular customers (%): 0
+Transactions created: 4
+Undone transactions: 1
+Total revenue: 265
+Total rejected units: 0
+Products ending with zero stock: none
