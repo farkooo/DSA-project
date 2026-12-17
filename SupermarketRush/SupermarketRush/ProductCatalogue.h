@@ -12,6 +12,7 @@ struct UndoRestoreResult {
     long long restoredUnits = 0;
     long long unrestoredUnits = 0;
     DoublyLinkedList<SaleLine> missingLines;
+    DoublyLinkedList<SaleLine> overflowLines;
 
     UndoRestoreResult() = default;
     UndoRestoreResult(const UndoRestoreResult&) = delete;

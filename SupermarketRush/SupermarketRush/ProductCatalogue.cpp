@@ -174,6 +174,7 @@ void ProductCatalogue::restoreStock(const Transaction& tx, UndoRestoreResult& ou
     out.restoredUnits = 0;
     out.unrestoredUnits = 0;
     out.missingLines.clear();
+    out.overflowLines.clear();
 
     const DoublyLinkedList<SaleLine>::Node* cur = tx.getFirstLine();
     while (cur != nullptr) {
@@ -186,7 +187,10 @@ void ProductCatalogue::restoreStock(const Transaction& tx, UndoRestoreResult& ou
         }
         else {
             out.unrestoredUnits += line.acceptedQuantity;
-            out.missingLines.append(line);
+            if (p == nullptr)
+                out.missingLines.append(line);
+            else
+                out.overflowLines.append(line);
         }
 
         cur = cur->next;

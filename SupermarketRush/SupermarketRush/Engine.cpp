@@ -237,6 +237,8 @@ void Engine::undo()
     data.getCatalogue().restoreStock(*t, restored);
     for (auto p = restored.missingLines.getHead(); p; p = p->next)
         log << " discarded " << p->value.acceptedQuantity << " of missing product " << p->value.productID;
+    for (auto p = restored.overflowLines.getHead(); p; p = p->next)
+        log << " discarded " << p->value.acceptedQuantity << " of product " << p->value.productID << " (stock overflow)";
     log << " OK\n";
     delete t;
 }

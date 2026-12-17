@@ -130,6 +130,7 @@ bool InputLoader::loadProductsAndEvents(std::istream& input, InputData& data,
         return fail(error, lineNumber, "expected a nonnegative event count.");
 
     int previousTimestamp = -1;
+    DoublyLinkedList<int> customerIds;
     for (int i = 0; i < eventCount; ++i) {
         if (!readRecord(input, record, lineNumber, error))
             return false;
@@ -139,6 +140,17 @@ bool InputLoader::loadProductsAndEvents(std::istream& input, InputData& data,
         if (event->getTimestamp() < previousTimestamp) {
             delete event;
             return fail(error, lineNumber, "event timestamps must be in nondecreasing order.");
+        }
+        if (event->getType() == EventType::CheckIn) {
+            const int customerId = static_cast<const CheckInEvent*>(event)->getCustomerId();
+            const auto* existing = customerIds.getHead();
+            while (existing != nullptr && existing->value != customerId)
+                existing = existing->next;
+            if (existing != nullptr) {
+                delete event;
+                return fail(error, lineNumber, "duplicate customer ID in check-in.");
+            }
+            customerIds.append(customerId);
         }
         previousTimestamp = event->getTimestamp();
         data.getEvents().enqueue(event);

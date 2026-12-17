@@ -8,6 +8,12 @@ cases={
 'break': (common.replace('0 5 2','0 1 2')+'2\nC R 0 1 1 1 2\nC R 0 2 1 1 1\n',['5 2 0 4 1 1 10 OK']),
 'priority': (common+'3\nC R 0 1 1 1 1\nC E 0 2 1 1 3\nC E 0 3 1 1 1\n',['1 3 0 0 1 1 10 OK','4 2 0 1 3 3 30 OK','5 1 0 4 1 1 10 OK']),
 'undo': (common+'5\nZ 0\nC E 0 1 1 1 2\nM 1 1 50 0\nZ 2\nF 2 1\n',['2 1 0 0 2 2 20 UNDONE','price=50 stock=2','Total revenue: 0','empty history']),
+'undo_overflow': (common+'4\nC E 0 1 1 1 2\nM 2 1 10 2147483647\nZ 2\nF 2 1\n',[
+    '2 1 0 0 2 2 20 UNDONE',
+    '[t=2] UNDO T1 customer 1 discarded 2 of product 1 (stock overflow) OK',
+    'price=10 stock=2147483647',
+    'Total revenue: 0',
+]),
 'leave': (common+'5\nC R 0 1 1 1 5\nC R 0 2 1 1 1\nC E 1 3 1 1 1\nL 2 3\nL 2 1\n',['Left customers: 1','6 2 0 5 1 1 10 OK']),
 'urgent': (common+'4\nC R 0 1 1 1 4\nC R 0 2 1 1 2\nC R 1 3 1 1 1\nU 2 3\n',['5 3 1 3 1 1 10 OK','7 2 0 5 2 2 20 OK']),
 'closed': (common.replace('E 0','E 3').replace('\n20\n','\n2\n')+'1\nC R 0 1 1 1 1\n',['4 1 0 3 1 1 10 OK','(%): 100']),

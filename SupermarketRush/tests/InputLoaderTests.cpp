@@ -198,6 +198,7 @@ namespace {
         expectFailure(prefix + "1\nR 0 101\n", "invalid or extra fields");
         expectFailure(prefix + "1\nO 0 X A\n", "invalid or extra fields");
         expectFailure(prefix + "1\nC X 0 1 0\n", "C R/E");
+        expectFailure(prefix + "2\nC R 0 7 0\nC E 1 7 0\n", "Line 7: duplicate customer ID");
         expectFailure(prefix + "1\nC R 0 1 2 101 1\n", "match K");
         expectFailure(prefix + "1\nC R 0 1 1 101 0\n", "positive");
         expectFailure(prefix + "1\nC R 0 1 2 101 2147483647 102 1\n", "int total");
