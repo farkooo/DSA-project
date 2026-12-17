@@ -9,9 +9,10 @@ Push-Location -LiteralPath $projectPath
 try {
     New-Item -ItemType Directory -Path 'bin/loader-tests' -Force | Out-Null
     # Build a standalone test executable with embedded compiler symbols.
-    & cl.exe /nologo /std:c++20 /EHsc /W3 /WX /Z7 /I 'SupermarketRush' `
+        & cl.exe /nologo /std:c++20 /EHsc /W3 /WX /Z7 /I 'SupermarketRush' `
         'tests/InputLoaderTests.cpp' 'SupermarketRush/InputLoader.cpp' `
         'SupermarketRush/Product.cpp' 'SupermarketRush/ProductCatalogue.cpp' `
+        'SupermarketRush/Customer.cpp' 'SupermarketRush/Transaction.cpp' `
         /Fo'bin/loader-tests/' /Fe'bin/loader-tests/InputLoaderTests.exe' `
         /link /DEBUG:NONE /INCREMENTAL:NO
     if ($LASTEXITCODE -ne 0) { throw 'Test build failed.' }

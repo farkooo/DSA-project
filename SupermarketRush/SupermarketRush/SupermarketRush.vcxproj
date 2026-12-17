@@ -140,19 +140,22 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="DoneCustomers.cpp" />
+    <ClCompile Include="ProductEventHandler.cpp" />
     <ClCompile Include="Statistics.cpp" />
     <ClCompile Include="Transaction.cpp" />
     <ClCompile Include="TransactionHistory.cpp" />
     <ClCompile Include="Customer.cpp" />
-    <ClCompile Include="InputLoader.cpp" />
     <ClCompile Include="Product.cpp" />
     <ClCompile Include="ProductCatalogue.cpp" />
     <ClCompile Include="SupermarketRush.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\..\..\..\..\Downloads\ProductCatalogueTests.h" />
     <ClInclude Include="DoneCustomers.h" />
     <ClInclude Include="LinkedStack.h" />
     <ClInclude Include="Node.h" />
+    <ClInclude Include="ProductEventHandler.h" />
+    <ClInclude Include="PurchaseResult.h" />
     <ClInclude Include="SaleLine.h" />
     <ClInclude Include="StackADT.h" />
     <ClInclude Include="Statistics.h" />
@@ -171,7 +174,6 @@
     <ClInclude Include="Simulation.h" />
     <ClInclude Include="DoublyLinkedList.h" />
     <ClInclude Include="Product.h" />
-    <ClInclude Include="ProductCatalogue.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
